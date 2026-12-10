@@ -1,0 +1,1326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shahzaib | Software Engineer &amp; Automation &amp; Digital Solutions Specialist</title>
+
+  <meta name="description" content="Shahzaib — Software Engineer, Automation & Digital Solutions Specialist. Custom web development, business automation, AI-powered workflows, document conversion, and software services." />
+  <meta name="keywords" content="Shahzaib, Software Engineer, Business Automation, Web Development, Google Apps Script, AI Solutions, Document Conversion, Python, JavaScript" />
+  <meta name="author" content="Shahzaib" />
+  <meta name="theme-color" content="#070b14" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Shahzaib | Software Engineer & Digital Solutions Specialist" />
+  <meta property="og:description" content="Building smart digital solutions through web development, automation workflows, AI-powered systems, and modern software services." />
+  <meta property="og:image" content="./image.png" />
+
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%233b82f6'/%3E%3Cstop offset='100%25' stop-color='%238b5cf6'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='%230b1120'/%3E%3Crect x='2' y='2' width='60' height='60' rx='14' fill='none' stroke='url(%23g)' stroke-width='3'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%23f8fafc' font-family='system-ui,sans-serif' font-weight='700' font-size='32'%3ES%3C/text%3E%3C/svg%3E" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg-primary: #070b14;
+      --bg-secondary: #0c1222;
+      --bg-card: rgba(15, 23, 42, 0.76);
+      --bg-card-hover: rgba(22, 33, 60, 0.92);
+      --text-primary: #f8fafc;
+      --text-secondary: #cbd5e1;
+      --text-muted: #94a3b8;
+      --accent-blue: #3b82f6;
+      --accent-cyan: #38bdf8;
+      --accent-violet: #8b5cf6;
+      --accent-gradient: linear-gradient(135deg, #3b82f6 0%, #8b5cf6 100%);
+      --accent-soft: linear-gradient(135deg, rgba(59, 130, 246, 0.16), rgba(139, 92, 246, 0.16));
+      --border-subtle: rgba(148, 163, 184, 0.14);
+      --border-accent: rgba(96, 165, 250, 0.42);
+      --shadow-sm: 0 4px 20px rgba(0, 0, 0, 0.28);
+      --shadow-md: 0 16px 40px rgba(2, 6, 23, 0.5);
+      --shadow-glow: 0 0 38px rgba(59, 130, 246, 0.22);
+      --radius-sm: 10px;
+      --radius-md: 16px;
+      --radius-lg: 22px;
+      --radius-full: 9999px;
+      --container-max: 1180px;
+      --nav-height: 76px;
+      --ease: 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; scroll-padding-top: calc(var(--nav-height) + 18px); }
+    body {
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: var(--bg-primary);
+      color: var(--text-secondary);
+      line-height: 1.65;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+    h1, h2, h3, h4 {
+      font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: var(--text-primary);
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+    }
+    a { color: inherit; text-decoration: none; }
+    ul { list-style: none; }
+    img { display: block; max-width: 100%; }
+    button, input, select, textarea { font: inherit; color: inherit; }
+    :focus-visible { outline: 2px solid var(--accent-cyan); outline-offset: 3px; }
+
+    .skip-link {
+      position: fixed; top: -100px; left: 16px; z-index: 2000;
+      background: var(--accent-blue); color: #fff; padding: 10px 18px;
+      border-radius: var(--radius-sm); font-weight: 600; transition: top 0.2s ease;
+    }
+    .skip-link:focus { top: 16px; }
+
+    .ambient-bg {
+      position: fixed; inset: 0; z-index: -1; pointer-events: none; overflow: hidden;
+      background:
+        radial-gradient(circle at 12% 14%, rgba(59, 130, 246, 0.14), transparent 42%),
+        radial-gradient(circle at 88% 20%, rgba(139, 92, 246, 0.13), transparent 40%),
+        radial-gradient(circle at 50% 86%, rgba(56, 189, 248, 0.08), transparent 45%),
+        var(--bg-primary);
+    }
+    .ambient-grid {
+      position: absolute; inset: 0;
+      background-image:
+        linear-gradient(to right, rgba(148, 163, 184, 0.04) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(148, 163, 184, 0.04) 1px, transparent 1px);
+      background-size: 56px 56px;
+      mask-image: radial-gradient(ellipse 80% 60% at 50% 18%, #000 35%, transparent 100%);
+      -webkit-mask-image: radial-gradient(ellipse 80% 60% at 50% 18%, #000 35%, transparent 100%);
+    }
+
+    .container { width: 100%; max-width: var(--container-max); margin-inline: auto; padding-inline: 24px; }
+    .section { padding-block: 92px; position: relative; }
+    .section-alt {
+      background: linear-gradient(180deg, rgba(12, 18, 34, 0.42) 0%, rgba(12, 18, 34, 0.85) 50%, rgba(12, 18, 34, 0.42) 100%);
+      border-top: 1px solid var(--border-subtle);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+    .section-header { max-width: 720px; margin-bottom: 48px; }
+    .section-header.centered { margin-inline: auto; text-align: center; }
+    .section-eyebrow {
+      display: inline-flex; align-items: center; gap: 8px; padding: 6px 14px;
+      border-radius: var(--radius-full); background: var(--accent-soft);
+      border: 1px solid rgba(96, 165, 250, 0.25); color: var(--accent-cyan);
+      font-size: 0.8rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+    .section-title { font-size: clamp(1.85rem, 3.2vw, 2.6rem); font-weight: 800; margin-bottom: 14px; }
+    .section-subtitle { font-size: 1.04rem; color: var(--text-muted); max-width: 640px; }
+    .section-header.centered .section-subtitle { margin-inline: auto; }
+    .gradient-text {
+      background: linear-gradient(135deg, #60a5fa 0%, #a78bfa 55%, #38bdf8 100%);
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+    }
+
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+      padding: 13px 26px; border-radius: var(--radius-sm); font-weight: 600; font-size: 0.95rem;
+      cursor: pointer; border: 1px solid transparent;
+      transition: transform var(--ease), box-shadow var(--ease), background var(--ease), border-color var(--ease);
+    }
+    .btn svg { width: 18px; height: 18px; flex-shrink: 0; }
+    .btn-primary {
+      background: var(--accent-gradient); color: #fff;
+      box-shadow: 0 8px 24px rgba(59, 130, 246, 0.32);
+    }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 12px 30px rgba(99, 102, 241, 0.45); }
+    .btn-secondary {
+      background: rgba(15, 23, 42, 0.75); border-color: var(--border-subtle); color: var(--text-primary);
+      backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+    }
+    .btn-secondary:hover { transform: translateY(-2px); border-color: var(--border-accent); background: rgba(30, 41, 59, 0.88); }
+
+    .card {
+      background: var(--bg-card); border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md); padding: 28px;
+      backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+      box-shadow: var(--shadow-sm);
+      transition: transform var(--ease), border-color var(--ease), box-shadow var(--ease), background var(--ease);
+    }
+    .card:hover {
+      transform: translateY(-5px); border-color: var(--border-accent);
+      background: var(--bg-card-hover); box-shadow: var(--shadow-md);
+    }
+
+    .profile-frame { position: relative; overflow: hidden; background: linear-gradient(145deg, #0f172a, #1e1b4b); }
+    .profile-fallback {
+      position: absolute; inset: 0; display: grid; place-items: center;
+      font-family: "Plus Jakarta Sans", sans-serif; font-size: 3.5rem; font-weight: 800;
+      color: rgba(148, 163, 184, 0.35); user-select: none;
+    }
+    .profile-frame img {
+      position: relative; z-index: 1; width: 100%; height: 100%;
+      object-fit: cover; object-position: center top; transition: opacity 0.25s ease;
+    }
+    .profile-frame img.is-missing { opacity: 0; }
+
+    .navbar {
+      position: sticky; top: 0; z-index: 1000; height: var(--nav-height);
+      background: rgba(7, 11, 20, 0.8); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border-subtle); transition: background 0.25s ease, box-shadow 0.25s ease;
+    }
+    .navbar.scrolled { background: rgba(7, 11, 20, 0.94); box-shadow: 0 10px 30px rgba(0, 0, 0, 0.38); }
+    .nav-inner { height: 100%; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .brand {
+      display: inline-flex; align-items: center; gap: 12px;
+      font-family: "Plus Jakarta Sans", sans-serif; font-weight: 800; font-size: 1.22rem; color: var(--text-primary);
+    }
+    .brand-mark {
+      width: 36px; height: 36px; border-radius: 10px; display: grid; place-items: center;
+      background: var(--accent-gradient); color: #fff; font-size: 1.05rem;
+      box-shadow: 0 4px 16px rgba(59, 130, 246, 0.35);
+    }
+    .nav-links { display: flex; align-items: center; gap: 6px; }
+    .nav-link {
+      padding: 8px 14px; border-radius: 8px; font-size: 0.92rem; font-weight: 500;
+      color: var(--text-secondary); transition: color 0.2s ease, background 0.2s ease;
+    }
+    .nav-link:hover, .nav-link.active { color: var(--text-primary); background: rgba(59, 130, 246, 0.14); }
+    .nav-cta { margin-left: 8px; padding: 9px 18px; font-size: 0.875rem; }
+    .menu-toggle {
+      display: none; width: 42px; height: 42px; border-radius: 10px;
+      border: 1px solid var(--border-subtle); background: rgba(15, 23, 42, 0.82);
+      color: var(--text-primary); align-items: center; justify-content: center; cursor: pointer;
+    }
+    .mobile-menu {
+      display: none; position: fixed; top: var(--nav-height); inset-inline: 0;
+      background: rgba(8, 12, 24, 0.98); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--border-subtle); padding: 18px 24px 26px;
+      z-index: 999; flex-direction: column; gap: 8px;
+    }
+    .mobile-menu.open { display: flex; }
+    .mobile-menu .nav-link { padding: 12px 14px; font-size: 1rem; }
+
+    .hero { padding-block: 72px 92px; position: relative; overflow: hidden; }
+    .hero-glow {
+      position: absolute; width: 500px; height: 500px; border-radius: 50%;
+      filter: blur(95px); opacity: 0.28; pointer-events: none; z-index: -1;
+      animation: floatGlow 10s ease-in-out infinite alternate;
+    }
+    .hero-glow-blue { top: -120px; right: -80px; background: radial-gradient(circle, rgba(59, 130, 246, 0.72), transparent 70%); }
+    .hero-glow-violet { bottom: -170px; left: -110px; background: radial-gradient(circle, rgba(139, 92, 246, 0.62), transparent 70%); animation-delay: -5s; }
+    @keyframes floatGlow { 0% { transform: translate(0, 0) scale(1); } 100% { transform: translate(-22px, 18px) scale(1.08); } }
+
+    .hero-grid { display: grid; grid-template-columns: 1.24fr 0.86fr; align-items: center; gap: 54px; }
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 10px; padding: 7px 14px;
+      border-radius: var(--radius-full); background: rgba(15, 23, 42, 0.85);
+      border: 1px solid rgba(59, 130, 246, 0.32); font-size: 0.86rem; font-weight: 500;
+      color: var(--text-primary); margin-bottom: 20px;
+    }
+    .status-dot { width: 9px; height: 9px; border-radius: 50%; background: #22c55e; box-shadow: 0 0 0 4px rgba(34, 197, 94, 0.2); }
+    .hero-identity { font-size: 1rem; font-weight: 600; color: var(--accent-cyan); margin-bottom: 12px; }
+    .hero-title { font-size: clamp(2.2rem, 4.3vw, 3.55rem); font-weight: 800; line-height: 1.12; margin-bottom: 20px; }
+    .hero-desc { font-size: 1.08rem; color: var(--text-secondary); max-width: 620px; margin-bottom: 28px; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 14px; margin-bottom: 32px; }
+    .hero-tags { display: flex; flex-wrap: wrap; gap: 10px; }
+    .hero-tag {
+      display: inline-flex; align-items: center; gap: 7px; padding: 7px 14px;
+      border-radius: var(--radius-full); background: rgba(15, 23, 42, 0.74);
+      border: 1px solid var(--border-subtle); font-size: 0.84rem; font-weight: 500; color: var(--text-secondary);
+    }
+    .hero-tag svg { width: 14px; height: 14px; color: var(--accent-cyan); }
+
+    .hero-visual { display: flex; justify-content: center; }
+    .hero-portrait-card {
+      position: relative; width: 100%; max-width: 390px; padding: 14px; border-radius: 26px;
+      background: linear-gradient(145deg, rgba(59, 130, 246, 0.28), rgba(139, 92, 246, 0.22), rgba(15, 23, 42, 0.86));
+      border: 1px solid rgba(148, 163, 184, 0.22); box-shadow: var(--shadow-md), var(--shadow-glow);
+    }
+    .hero-portrait-frame { aspect-ratio: 4 / 4.4; border-radius: 18px; }
+    .hero-floating-card {
+      position: absolute; left: -16px; bottom: 26px; z-index: 2;
+      display: flex; align-items: center; gap: 12px; padding: 12px 16px; border-radius: 14px;
+      background: rgba(11, 17, 32, 0.92); border: 1px solid rgba(96, 165, 250, 0.35);
+      backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); box-shadow: var(--shadow-md);
+    }
+    .hero-floating-icon {
+      width: 38px; height: 38px; border-radius: 10px; display: grid; place-items: center;
+      background: var(--accent-gradient); color: #fff; flex-shrink: 0;
+    }
+    .hero-floating-title { font-family: "Plus Jakarta Sans", sans-serif; font-size: 0.9rem; font-weight: 700; color: var(--text-primary); }
+    .hero-floating-sub { font-size: 0.78rem; color: var(--text-muted); }
+
+    .about-grid { display: grid; grid-template-columns: 0.82fr 1.18fr; gap: 54px; align-items: center; }
+    .about-media { position: relative; max-width: 390px; width: 100%; margin-inline: auto; }
+    .about-frame { aspect-ratio: 1 / 1.08; border-radius: var(--radius-lg); border: 1px solid rgba(96, 165, 250, 0.3); box-shadow: var(--shadow-md); }
+    .about-accent-box {
+      position: absolute; inset: 16px -16px -16px 16px; border-radius: var(--radius-lg);
+      border: 1px solid rgba(139, 92, 246, 0.32);
+      background: linear-gradient(135deg, rgba(59, 130, 246, 0.08), rgba(139, 92, 246, 0.08)); z-index: -1;
+    }
+    .about-copy p { font-size: 1.05rem; color: var(--text-secondary); margin-bottom: 18px; }
+    .about-highlights { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin-top: 26px; }
+    .about-pill {
+      display: flex; align-items: center; gap: 10px; padding: 12px 14px; border-radius: var(--radius-sm);
+      background: rgba(15, 23, 42, 0.72); border: 1px solid var(--border-subtle);
+      font-size: 0.9rem; font-weight: 500; color: var(--text-primary);
+    }
+    .about-pill svg { width: 18px; height: 18px; color: var(--accent-cyan); flex-shrink: 0; }
+
+    .services-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+    .service-card { display: flex; flex-direction: column; height: 100%; position: relative; overflow: hidden; }
+    .service-card::before {
+      content: ""; position: absolute; top: 0; left: 0; right: 0; height: 2px;
+      background: var(--accent-gradient); opacity: 0; transition: opacity var(--ease);
+    }
+    .service-card:hover::before { opacity: 1; }
+    .service-icon {
+      width: 48px; height: 48px; border-radius: 12px; display: grid; place-items: center;
+      background: var(--accent-soft); border: 1px solid rgba(96, 165, 250, 0.25);
+      color: var(--accent-cyan); margin-bottom: 18px; transition: transform var(--ease);
+    }
+    .service-card:hover .service-icon { transform: scale(1.06); }
+    .service-icon svg { width: 24px; height: 24px; }
+    .service-title { font-size: 1.2rem; font-weight: 700; margin-bottom: 10px; }
+    .service-desc { font-size: 0.93rem; color: var(--text-muted); margin-bottom: 18px; }
+    .service-list { display: flex; flex-direction: column; gap: 7px; margin-bottom: 22px; flex-grow: 1; }
+    .service-list li { display: flex; align-items: flex-start; gap: 9px; font-size: 0.87rem; color: var(--text-secondary); line-height: 1.45; }
+    .service-list li::before {
+      content: ""; width: 6px; height: 6px; border-radius: 50%;
+      background: var(--accent-blue); margin-top: 7px; flex-shrink: 0;
+    }
+    .service-link {
+      display: inline-flex; align-items: center; gap: 8px; font-size: 0.92rem; font-weight: 600;
+      color: var(--accent-cyan); padding-top: 14px; border-top: 1px solid var(--border-subtle);
+      transition: gap var(--ease), color var(--ease);
+    }
+    .service-link:hover { gap: 12px; color: #fff; }
+    .service-link svg { width: 16px; height: 16px; }
+
+    .skills-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+    .skill-card-head { display: flex; align-items: center; gap: 14px; margin-bottom: 20px; }
+    .skill-cat-icon {
+      width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center;
+      background: var(--accent-soft); border: 1px solid rgba(96, 165, 250, 0.25); color: var(--accent-cyan); flex-shrink: 0;
+    }
+    .skill-cat-icon svg { width: 22px; height: 22px; }
+    .skill-cat-title { font-size: 1.15rem; font-weight: 700; }
+    .skill-cat-sub { font-size: 0.85rem; color: var(--text-muted); }
+    .skill-tags { display: flex; flex-wrap: wrap; gap: 10px; }
+    .skill-tag {
+      display: inline-flex; align-items: center; gap: 8px; padding: 9px 15px;
+      border-radius: var(--radius-sm); background: rgba(15, 23, 42, 0.88);
+      border: 1px solid var(--border-subtle); font-size: 0.9rem; font-weight: 500;
+      color: var(--text-primary); transition: border-color var(--ease), transform var(--ease), background var(--ease);
+    }
+    .skill-tag:hover { border-color: var(--border-accent); background: rgba(30, 41, 59, 0.92); transform: translateY(-2px); }
+    .skill-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--accent-gradient); }
+
+    .projects-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+    .project-card { display: flex; flex-direction: column; padding: 0; overflow: hidden; }
+    .project-thumb {
+      height: 175px; position: relative; display: flex; align-items: flex-end; padding: 18px;
+      border-bottom: 1px solid var(--border-subtle);
+      background:
+        radial-gradient(circle at 80% 20%, rgba(139, 92, 246, 0.28), transparent 55%),
+        radial-gradient(circle at 20% 80%, rgba(59, 130, 246, 0.26), transparent 55%),
+        linear-gradient(135deg, #0b1326 0%, #111c38 100%);
+    }
+    .project-thumb-icon {
+      position: absolute; top: 18px; right: 18px; width: 40px; height: 40px;
+      border-radius: 10px; display: grid; place-items: center;
+      background: rgba(15, 23, 42, 0.72); border: 1px solid rgba(148, 163, 184, 0.2); color: var(--accent-cyan);
+    }
+    .project-thumb-icon svg { width: 20px; height: 20px; }
+    .project-category {
+      display: inline-block; padding: 5px 12px; border-radius: var(--radius-full);
+      background: rgba(7, 11, 20, 0.78); border: 1px solid rgba(96, 165, 250, 0.3);
+      font-size: 0.76rem; font-weight: 600; color: var(--accent-cyan); letter-spacing: 0.03em;
+    }
+    .project-body { padding: 24px; display: flex; flex-direction: column; flex-grow: 1; }
+    .project-title { font-size: 1.16rem; font-weight: 700; margin-bottom: 10px; }
+    .project-desc { font-size: 0.92rem; color: var(--text-muted); margin-bottom: 18px; flex-grow: 1; }
+    .project-stack { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 18px; }
+    .project-stack span {
+      font-size: 0.77rem; font-weight: 500; padding: 4px 10px; border-radius: 6px;
+      background: rgba(59, 130, 246, 0.1); border: 1px solid rgba(59, 130, 246, 0.2); color: var(--text-secondary);
+    }
+    .project-links {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      padding-top: 14px; border-top: 1px solid var(--border-subtle); font-size: 0.87rem; font-weight: 600;
+    }
+    .project-link { display: inline-flex; align-items: center; gap: 6px; color: var(--text-secondary); transition: color 0.2s ease; }
+    .project-link:hover { color: var(--accent-cyan); }
+    .project-link svg { width: 15px; height: 15px; }
+
+    .reasons-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+    .reason-num {
+      font-family: "Plus Jakarta Sans", sans-serif; font-size: 0.82rem; font-weight: 700;
+      color: var(--accent-cyan); letter-spacing: 0.08em; margin-bottom: 14px;
+    }
+    .reason-title { font-size: 1.14rem; font-weight: 700; margin-bottom: 10px; }
+    .reason-desc { font-size: 0.93rem; color: var(--text-muted); }
+
+    .contact-grid { display: grid; grid-template-columns: 0.92fr 1.08fr; gap: 36px; align-items: start; }
+    .contact-methods { display: flex; flex-direction: column; gap: 14px; margin-top: 24px; }
+    .contact-item {
+      display: flex; align-items: center; gap: 16px; padding: 16px 18px;
+      border-radius: var(--radius-md); background: var(--bg-card); border: 1px solid var(--border-subtle);
+      transition: transform var(--ease), border-color var(--ease), background var(--ease);
+    }
+    .contact-item:hover { transform: translateY(-3px); border-color: var(--border-accent); background: var(--bg-card-hover); }
+    .contact-item-icon {
+      width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center;
+      background: var(--accent-soft); border: 1px solid rgba(96, 165, 250, 0.26); color: var(--accent-cyan); flex-shrink: 0;
+    }
+    .contact-item-icon svg { width: 20px; height: 20px; }
+    .contact-item-label { font-size: 0.8rem; color: var(--text-muted); font-weight: 500; }
+    .contact-item-value { font-size: 0.96rem; font-weight: 600; color: var(--text-primary); word-break: break-word; }
+
+    .contact-form-card { padding: 32px; }
+    .form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+    .form-group { display: flex; flex-direction: column; gap: 8px; margin-bottom: 16px; }
+    .form-group.full { grid-column: 1 / -1; }
+    .form-label { font-size: 0.88rem; font-weight: 600; color: var(--text-primary); }
+    .form-control {
+      width: 100%; padding: 12px 14px; border-radius: var(--radius-sm);
+      background: rgba(7, 11, 20, 0.82); border: 1px solid var(--border-subtle);
+      color: var(--text-primary); transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .form-control::placeholder { color: #64748b; }
+    .form-control:focus { outline: none; border-color: var(--accent-blue); box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.18); }
+    textarea.form-control { min-height: 128px; resize: vertical; }
+    .form-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 6px; }
+    .form-note {
+      margin-top: 14px; padding: 12px 14px; border-radius: var(--radius-sm);
+      background: rgba(59, 130, 246, 0.08); border: 1px solid rgba(59, 130, 246, 0.22);
+      font-size: 0.84rem; color: var(--text-muted);
+    }
+    .form-status {
+      margin-top: 14px; padding: 12px 14px; border-radius: var(--radius-sm); font-size: 0.88rem; display: none;
+    }
+    .form-status.visible {
+      display: block; background: rgba(34, 197, 94, 0.12);
+      border: 1px solid rgba(34, 197, 94, 0.35); color: #bbf7d0;
+    }
+
+    .footer {
+      border-top: 1px solid var(--border-subtle); background: rgba(5, 8, 16, 0.92); padding-block: 48px 32px;
+    }
+    .footer-top {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 28px; padding-bottom: 32px; border-bottom: 1px solid var(--border-subtle);
+    }
+    .footer-role { font-size: 0.92rem; color: var(--text-muted); margin-top: 8px; }
+    .footer-nav { display: flex; flex-wrap: wrap; gap: 20px; }
+    .footer-nav a { font-size: 0.92rem; color: var(--text-secondary); transition: color 0.2s ease; }
+    .footer-nav a:hover { color: var(--accent-cyan); }
+    .footer-socials { display: flex; align-items: center; gap: 10px; }
+    .social-btn {
+      width: 40px; height: 40px; border-radius: 10px; display: grid; place-items: center;
+      background: rgba(15, 23, 42, 0.85); border: 1px solid var(--border-subtle);
+      color: var(--text-secondary); transition: border-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+    }
+    .social-btn:hover { border-color: var(--border-accent); color: var(--text-primary); transform: translateY(-2px); }
+    .social-btn svg { width: 18px; height: 18px; }
+    .footer-bottom {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 12px; padding-top: 24px; font-size: 0.86rem; color: var(--text-muted);
+    }
+
+    .reveal { opacity: 0; transform: translateY(18px); transition: opacity 0.55s ease, transform 0.55s ease; }
+    .reveal.in-view { opacity: 1; transform: translateY(0); }
+
+    @media (max-width: 1024px) {
+      .hero-grid, .about-grid, .contact-grid { grid-template-columns: 1fr; gap: 40px; }
+      .hero-visual { order: -1; }
+      .hero-portrait-card { max-width: 340px; }
+      .services-grid, .projects-grid, .reasons-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 768px) {
+      .section { padding-block: 70px; }
+      .nav-links { display: none; }
+      .menu-toggle { display: inline-flex; }
+      .services-grid, .skills-grid, .projects-grid, .reasons-grid, .about-highlights, .form-grid {
+        grid-template-columns: 1fr;
+      }
+      .hero { padding-block: 44px 72px; }
+      .hero-floating-card { left: 10px; bottom: 14px; }
+      .contact-form-card { padding: 24px 20px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+      .reveal { opacity: 1; transform: none; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <div class="ambient-bg" aria-hidden="true"><div class="ambient-grid"></div></div>
+
+  <header class="navbar" id="navbar">
+    <div class="container nav-inner">
+      <a href="#home" class="brand" aria-label="Shahzaib Home">
+        <span class="brand-mark" aria-hidden="true">S</span>
+        <span>Shahzaib</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="#home" class="nav-link active">Home</a>
+        <a href="#about" class="nav-link">About</a>
+        <a href="#services" class="nav-link">Services</a>
+        <a href="#skills" class="nav-link">Skills</a>
+        <a href="#projects" class="nav-link">Projects</a>
+        <a href="#contact" class="nav-link">Contact</a>
+        <a href="#contact" class="btn btn-primary nav-cta">Start a Project</a>
+      </nav>
+
+      <button class="menu-toggle" id="menu-toggle" type="button" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobile-menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="22" height="22" aria-hidden="true">
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+
+    <nav class="mobile-menu" id="mobile-menu" aria-label="Mobile Navigation">
+      <a href="#home" class="nav-link">Home</a>
+      <a href="#about" class="nav-link">About</a>
+      <a href="#services" class="nav-link">Services</a>
+      <a href="#skills" class="nav-link">Skills</a>
+      <a href="#projects" class="nav-link">Projects</a>
+      <a href="#contact" class="nav-link">Contact</a>
+    </nav>
+  </header>
+
+  <main id="main-content">
+    <section class="hero" id="home">
+      <div class="hero-glow hero-glow-blue" aria-hidden="true"></div>
+      <div class="hero-glow hero-glow-violet" aria-hidden="true"></div>
+
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <div class="hero-badge">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span>Available for Freelance &amp; Digital Solutions</span>
+          </div>
+
+          <p class="hero-identity">Shahzaib &mdash; Software Engineer | Automation &amp; Digital Solutions Specialist</p>
+
+          <h1 class="hero-title">
+            Building <span class="gradient-text">Smart Digital Solutions</span> That Make Businesses Work Better.
+          </h1>
+
+          <p class="hero-desc">
+            I help businesses and individuals transform ideas into powerful digital solutions through web development, automation workflows, AI-powered systems, document processing, and modern technology services.
+          </p>
+
+          <div class="hero-actions">
+            <a href="#services" class="btn btn-primary">
+              <span>Explore My Services</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path>
+              </svg>
+            </a>
+            <a href="#contact" class="btn btn-secondary">
+              <span>Contact Me</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                <polyline points="22,6 12,13 2,6"></polyline>
+              </svg>
+            </a>
+          </div>
+
+          <div class="hero-tags" aria-label="Core Specialties">
+            <span class="hero-tag">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>
+              Software Development
+            </span>
+            <span class="hero-tag">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.79 1 1.51 1H21a2 2 0 1 1 0 4h-.09c-.72 0-1.25.4-1.51 1z"></path></svg>
+              Business Automation
+            </span>
+            <span class="hero-tag">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 2a4 4 0 0 1 4 4v2a4 4 0 0 1-8 0V6a4 4 0 0 1 4-4z"></path><path d="M6 10v2a6 6 0 0 0 12 0v-2"></path><line x1="12" y1="18" x2="12" y2="22"></line><line x1="8" y1="22" x2="16" y2="22"></line></svg>
+              AI Solutions
+            </span>
+            <span class="hero-tag">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"></rect><line x1="8" y1="21" x2="16" y2="21"></line><line x1="12" y1="17" x2="12" y2="21"></line></svg>
+              Web Development
+            </span>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <div class="hero-portrait-card">
+            <div class="profile-frame hero-portrait-frame">
+              <span class="profile-fallback" aria-hidden="true">S</span>
+              <img src="./image.png" alt="Portrait of Shahzaib, Software Engineer and Digital Solutions Specialist" loading="eager" onerror="this.classList.add('is-missing')" />
+            </div>
+            <div class="hero-floating-card">
+              <div class="hero-floating-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18">
+                  <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+                </svg>
+              </div>
+              <div>
+                <div class="hero-floating-title">Automation-First Engineering</div>
+                <div class="hero-floating-sub">Web &bull; AI &bull; Workflows &bull; Docs</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="about">
+      <div class="container about-grid">
+        <div class="about-media reveal">
+          <div class="profile-frame about-frame">
+            <span class="profile-fallback" aria-hidden="true">S</span>
+            <img src="./image.png" alt="Shahzaib working on software and automation systems" loading="lazy" onerror="this.classList.add('is-missing')" />
+          </div>
+          <div class="about-accent-box" aria-hidden="true"></div>
+        </div>
+
+        <div class="about-copy reveal">
+          <span class="section-eyebrow">About Me</span>
+          <h2 class="section-title">Practical Engineering Built Around Real Business Needs</h2>
+
+          <p>
+            I am a software engineering professional passionate about building practical, efficient, and scalable digital solutions. My work focuses on simplifying complex processes, developing useful software, automating repetitive tasks, and helping businesses improve productivity through technology.
+          </p>
+          <p>
+            From custom websites and workflow automation to document conversion and software solutions, I provide services designed to solve real-world problems.
+          </p>
+
+          <div class="about-highlights">
+            <div class="about-pill">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+              <span>Web &amp; Software Systems</span>
+            </div>
+            <div class="about-pill">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+              <span>Workflow &amp; Sheet Automation</span>
+            </div>
+            <div class="about-pill">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+              <span>AI-Powered Productivity</span>
+            </div>
+            <div class="about-pill">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+              <span>Precision File Conversion</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="services">
+      <div class="container">
+        <div class="section-header centered reveal">
+          <span class="section-eyebrow">Services</span>
+          <h2 class="section-title">Comprehensive Digital &amp; IT Solutions</h2>
+          <p class="section-subtitle">
+            End-to-end engineering, automation, AI integration, and document processing services tailored to save time and elevate your operations.
+          </p>
+        </div>
+
+        <div class="services-grid">
+          <article class="card service-card reveal">
+            <div class="service-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="3" y="4" width="18" height="14" rx="2"></rect>
+                <line x1="2" y1="20" x2="22" y2="20"></line>
+              </svg>
+            </div>
+            <h3 class="service-title">Web Development</h3>
+            <p class="service-desc">Fast, responsive, modern websites engineered for clarity, performance, and reliable deployment.</p>
+            <ul class="service-list">
+              <li>Personal portfolio websites</li>
+              <li>Business websites</li>
+              <li>Landing pages</li>
+              <li>Responsive website design</li>
+              <li>HTML, CSS, JavaScript development</li>
+              <li>Website redesign and optimization</li>
+              <li>GitHub Pages deployment</li>
+              <li>Static website development</li>
+            </ul>
+            <a href="#contact" class="service-link" data-service="Web Development">
+              <span>Get This Service</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
+            </a>
+          </article>
+
+          <article class="card service-card reveal">
+            <div class="service-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polyline points="16 3 21 3 21 8"></polyline><line x1="4" y1="20" x2="21" y2="3"></line>
+                <polyline points="21 16 21 21 16 21"></polyline><line x1="15" y1="15" x2="21" y2="21"></line>
+                <line x1="4" y1="4" x2="9" y2="9"></line>
+              </svg>
+            </div>
+            <h3 class="service-title">Business Automation</h3>
+            <p class="service-desc">Eliminate repetitive manual tasks with connected workflows, custom scripts, and automated reporting.</p>
+            <ul class="service-list">
+              <li>Workflow automation</li>
+              <li>Google Sheets automation</li>
+              <li>Google Apps Script solutions</li>
+              <li>Business process automation</li>
+              <li>Form-to-sheet automation</li>
+              <li>Automated reporting systems</li>
+              <li>API integrations</li>
+              <li>Custom internal business tools</li>
+            </ul>
+            <a href="#contact" class="service-link" data-service="Business Automation">
+              <span>Get This Service</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
+            </a>
+          </article>
+
+          <article class="card service-card reveal">
+            <div class="service-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M12 2v4"></path><path d="M12 18v4"></path><path d="m4.93 4.93 2.83 2.83"></path>
+                <path d="m16.24 16.24 2.83 2.83"></path><path d="M2 12h4"></path><path d="M18 12h4"></path>
+                <path d="m4.93 19.07 2.83-2.83"></path><path d="m16.24 7.76 2.83-2.83"></path>
+                <circle cx="12" cy="12" r="4"></circle>
+              </svg>
+            </div>
+            <h3 class="service-title">AI &amp; Smart Solutions</h3>
+            <p class="service-desc">Practical AI integrations designed to accelerate research, document handling, and daily business workflows.</p>
+            <ul class="service-list">
+              <li>AI-powered workflow integration</li>
+              <li>AI business tools</li>
+              <li>Intelligent document processing</li>
+              <li>AI-assisted business automation</li>
+              <li>Custom AI-based productivity solutions</li>
+            </ul>
+            <a href="#contact" class="service-link" data-service="AI & Smart Solutions">
+              <span>Get This Service</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
+            </a>
+          </article>
+
+          <article class="card service-card reveal">
+            <div class="service-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                <polyline points="14 2 14 8 20 8"></polyline>
+                <line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line>
+              </svg>
+            </div>
+            <h3 class="service-title">Document &amp; File Conversion</h3>
+            <p class="service-desc">Clean, accurate document conversion, formatting, and PDF optimization without broken layouts.</p>
+            <ul class="service-list">
+              <li>Word to PDF conversion</li>
+              <li>PDF to Word / DOCX conversion</li>
+              <li>Excel to PDF &amp; PDF to Excel conversion</li>
+              <li>PowerPoint to PDF &amp; PDF to PowerPoint</li>
+              <li>HTML to PDF &amp; HTML to Word conversion</li>
+              <li>Image to PDF conversion</li>
+              <li>PDF merging and splitting</li>
+              <li>PDF compression &amp; document formatting</li>
+            </ul>
+            <a href="#contact" class="service-link" data-service="Document & File Conversion">
+              <span>Get This Service</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
+            </a>
+          </article>
+
+          <article class="card service-card reveal">
+            <div class="service-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polyline points="4 17 10 11 4 5"></polyline><line x1="12" y1="19" x2="20" y2="19"></line>
+              </svg>
+            </div>
+            <h3 class="service-title">Software &amp; Technical Services</h3>
+            <p class="service-desc">Reliable software engineering, scripting, API development, database work, and technical troubleshooting.</p>
+            <ul class="service-list">
+              <li>Custom software development</li>
+              <li>Python scripting &amp; JavaScript solutions</li>
+              <li>API development and integration</li>
+              <li>Database solutions</li>
+              <li>Bug fixing and troubleshooting</li>
+              <li>Technical support</li>
+              <li>Data processing</li>
+              <li>Web scraping where legally permitted</li>
+            </ul>
+            <a href="#contact" class="service-link" data-service="Software & Technical Services">
+              <span>Get This Service</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
+            </a>
+          </article>
+
+          <article class="card service-card reveal">
+            <div class="service-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="3" y="3" width="18" height="18" rx="2"></rect>
+                <line x1="3" y1="9" x2="21" y2="9"></line>
+                <line x1="9" y1="21" x2="9" y2="9"></line>
+              </svg>
+            </div>
+            <h3 class="service-title">Digital Productivity Solutions</h3>
+            <p class="service-desc">Structured spreadsheets, dashboards, and digital documentation built to organize daily operations.</p>
+            <ul class="service-list">
+              <li>Spreadsheet development</li>
+              <li>Excel and Google Sheets solutions</li>
+              <li>Data organization</li>
+              <li>Automated dashboards</li>
+              <li>Business documentation</li>
+              <li>Digital forms</li>
+              <li>Productivity tools</li>
+            </ul>
+            <a href="#contact" class="service-link" data-service="Digital Productivity Solutions">
+              <span>Get This Service</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
+            </a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="skills">
+      <div class="container">
+        <div class="section-header centered reveal">
+          <span class="section-eyebrow">Technical Stack</span>
+          <h2 class="section-title">Skills &amp; Technologies</h2>
+          <p class="section-subtitle">
+            Core languages, automation platforms, development tools, and frameworks I use to build reliable digital solutions.
+          </p>
+        </div>
+
+        <div class="skills-grid">
+          <article class="card reveal">
+            <div class="skill-card-head">
+              <div class="skill-cat-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>
+              </div>
+              <div>
+                <h3 class="skill-cat-title">Programming</h3>
+                <p class="skill-cat-sub">Languages &amp; web fundamentals</p>
+              </div>
+            </div>
+            <div class="skill-tags">
+              <span class="skill-tag"><span class="skill-dot" aria-hidden="true"></span>Python</span>
+              <span class="skill-tag"><span class="skill-dot" aria-hidden="true"></span>JavaScript</span>
+              <span class="skill-tag"><span class="skill-dot" aria-hidden="true"></span>HTML5</span>
+              <span class="skill-tag"><span class="skill-dot" aria-hidden="true"></span>CSS3</span>
+              <span class="skill-tag"><span class="skill-dot" aria-hidden="true"></span>SQL</span>
+            </div>
+          </article>
+
+          <article class="card reveal">
+            <div class="skill-card-head">
+              <div class="skill-cat-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>
+              </div>
+              <div>
+                <h3 class="skill-cat-title">Automation</h3>
+                <p class="skill-cat-sub">Connected systems &amp; scripting</p>
+              </div>
+            </div>
+            <div class="skill-tags">
+              <span class="skill-tag"><span class="skill-dot" aria-hidden="true"></span>Google Apps Script</span>
+              <span class="skill-tag"><span class="skill-dot" aria-hidden="true"></span>Workflow Automation</span>
+              <span class="skill-tag"><span class="skill-dot" aria-hidden="true"></span>REST APIs</span>
+              <span class="skill-tag"><span class="skill-dot" aria-hidden="true"></span>API Integrations</span>
+            </div>
+          </article>
+
+          <article class="card reveal">
+            <div class="skill-card-head">
+              <div class="skill-cat-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"></path></svg>
+              </div>
+              <div>
+                <h3 class="skill-cat-title">Development Tools</h3>
+                <p class="skill-cat-sub">Version control &amp; environments</p>
+              </div>
+            </div>
+            <div class="skill-tags">
+              <span class="skill-tag"><span class="skill-dot" aria-hidden="true"></span>Git</span>
+              <span class="skill-tag"><span class="skill-dot" aria-hidden="true"></span>GitHub</span>
+              <span class="skill-tag"><span class="skill-dot" aria-hidden="true"></span>VS Code</span>
+              <span class="skill-tag"><span class="skill-dot" aria-hidden="true"></span>Docker</span>
+            </div>
+          </article>
+
+          <article class="card reveal">
+            <div class="skill-card-head">
+              <div class="skill-cat-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="12" cy="5" rx="9" ry="3"></ellipse><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"></path><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"></path></svg>
+              </div>
+              <div>
+                <h3 class="skill-cat-title">Technologies</h3>
+                <p class="skill-cat-sub">Backend, data &amp; cloud ecosystems</p>
+              </div>
+            </div>
+            <div class="skill-tags">
+              <span class="skill-tag"><span class="skill-dot" aria-hidden="true"></span>Flask</span>
+              <span class="skill-tag"><span class="skill-dot" aria-hidden="true"></span>PostgreSQL</span>
+              <span class="skill-tag"><span class="skill-dot" aria-hidden="true"></span>Google Workspace</span>
+              <span class="skill-tag"><span class="skill-dot" aria-hidden="true"></span>AI Development Tools</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="projects">
+      <div class="container">
+        <div class="section-header centered reveal">
+          <span class="section-eyebrow">Portfolio</span>
+          <h2 class="section-title">Featured Solution Blueprints &amp; Projects</h2>
+          <p class="section-subtitle">
+            Representative solution categories showcasing the types of software, automation, and digital systems I build.
+          </p>
+        </div>
+
+        <div class="projects-grid">
+          <article class="card project-card reveal">
+            <div class="project-thumb">
+              <div class="project-thumb-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 3 21 3 21 8"></polyline><line x1="4" y1="20" x2="21" y2="3"></line></svg>
+              </div>
+              <span class="project-category">Business Automation Systems</span>
+            </div>
+            <div class="project-body">
+              <h3 class="project-title">Automated Lead &amp; Operations Pipeline</h3>
+              <p class="project-desc">End-to-end form intake workflow that captures submissions, validates records, updates centralized trackers, and triggers automated email summaries.</p>
+              <div class="project-stack">
+                <span>Google Apps Script</span><span>REST APIs</span><span>Workflow Logic</span>
+              </div>
+              <div class="project-links">
+                <a href="https://github.com/codev000X" target="_blank" rel="noopener noreferrer" class="project-link">
+                  <span>View on GitHub</span>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
+                </a>
+                <a href="#contact" class="project-link" data-service="Business Automation">Request Similar</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="card project-card reveal">
+            <div class="project-thumb">
+              <div class="project-thumb-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="14" rx="2"></rect><line x1="2" y1="20" x2="22" y2="20"></line></svg>
+              </div>
+              <span class="project-category">Custom Web Applications</span>
+            </div>
+            <div class="project-body">
+              <h3 class="project-title">Responsive Service Portal &amp; Web App</h3>
+              <p class="project-desc">Clean, high-speed web application combining modern UI architecture, structured data storage, and lightweight backend routing for business operations.</p>
+              <div class="project-stack">
+                <span>HTML5 / CSS3</span><span>JavaScript</span><span>Flask</span><span>PostgreSQL</span>
+              </div>
+              <div class="project-links">
+                <a href="https://github.com/codev000X" target="_blank" rel="noopener noreferrer" class="project-link">
+                  <span>View on GitHub</span>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
+                </a>
+                <a href="#contact" class="project-link" data-service="Web Development">Request Similar</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="card project-card reveal">
+            <div class="project-thumb">
+              <div class="project-thumb-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"></rect><line x1="3" y1="9" x2="21" y2="9"></line><line x1="9" y1="21" x2="9" y2="9"></line></svg>
+              </div>
+              <span class="project-category">Spreadsheet Automation</span>
+            </div>
+            <div class="project-body">
+              <h3 class="project-title">Automated Reporting &amp; KPI Workbook</h3>
+              <p class="project-desc">Dynamic Google Sheets and Excel system that consolidates raw entries, cleans formatting, generates scheduled reports, and powers live KPI dashboards.</p>
+              <div class="project-stack">
+                <span>Google Sheets</span><span>Apps Script</span><span>Data Modeling</span>
+              </div>
+              <div class="project-links">
+                <a href="https://github.com/codev000X" target="_blank" rel="noopener noreferrer" class="project-link">
+                  <span>View on GitHub</span>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
+                </a>
+                <a href="#contact" class="project-link" data-service="Digital Productivity Solutions">Request Similar</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="card project-card reveal">
+            <div class="project-thumb">
+              <div class="project-thumb-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg>
+              </div>
+              <span class="project-category">API Integration Projects</span>
+            </div>
+            <div class="project-body">
+              <h3 class="project-title">Cross-Platform Data Sync Connector</h3>
+              <p class="project-desc">Python-driven REST API middleware that synchronizes records between third-party services, validates payloads, and logs status updates reliably.</p>
+              <div class="project-stack">
+                <span>Python</span><span>REST APIs</span><span>SQL</span><span>Docker</span>
+              </div>
+              <div class="project-links">
+                <a href="https://github.com/codev000X" target="_blank" rel="noopener noreferrer" class="project-link">
+                  <span>View on GitHub</span>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
+                </a>
+                <a href="#contact" class="project-link" data-service="Software & Technical Services">Request Similar</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="card project-card reveal">
+            <div class="project-thumb">
+              <div class="project-thumb-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline></svg>
+              </div>
+              <span class="project-category">Productivity Tools</span>
+            </div>
+            <div class="project-body">
+              <h3 class="project-title">Batch Document &amp; File Processing Utility</h3>
+              <p class="project-desc">Automated utility for converting, merging, compressing, and standardizing business documents across PDF, Word, Excel, and HTML formats.</p>
+              <div class="project-stack">
+                <span>Python</span><span>Document Automation</span><span>CLI Tools</span>
+              </div>
+              <div class="project-links">
+                <a href="https://github.com/codev000X" target="_blank" rel="noopener noreferrer" class="project-link">
+                  <span>View on GitHub</span>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
+                </a>
+                <a href="#contact" class="project-link" data-service="Document & File Conversion">Request Similar</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="card project-card reveal">
+            <div class="project-thumb">
+              <div class="project-thumb-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v4"></path><path d="M12 18v4"></path><path d="M2 12h4"></path><path d="M18 12h4"></path></svg>
+              </div>
+              <span class="project-category">AI-Powered Solutions</span>
+            </div>
+            <div class="project-body">
+              <h3 class="project-title">Intelligent Document Extraction Assistant</h3>
+              <p class="project-desc">AI-assisted workflow that parses unstructured files, summarizes key points, and outputs structured data ready for spreadsheets or databases.</p>
+              <div class="project-stack">
+                <span>AI Tools</span><span>Python</span><span>Google Workspace</span>
+              </div>
+              <div class="project-links">
+                <a href="https://github.com/codev000X" target="_blank" rel="noopener noreferrer" class="project-link">
+                  <span>View on GitHub</span>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
+                </a>
+                <a href="#contact" class="project-link" data-service="AI & Smart Solutions">Request Similar</a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="why-me">
+      <div class="container">
+        <div class="section-header centered reveal">
+          <span class="section-eyebrow">Why Work With Me</span>
+          <h2 class="section-title">Engineering Focus That Delivers Measurable Value</h2>
+          <p class="section-subtitle">
+            Technology should remove friction from your workflow, not add complexity. Every solution is built with clarity and long-term reliability in mind.
+          </p>
+        </div>
+
+        <div class="reasons-grid">
+          <article class="card reveal">
+            <div class="reason-num">01 / APPROACH</div>
+            <h3 class="reason-title">Practical Problem-Solving</h3>
+            <p class="reason-desc">I focus on the simplest, most reliable technical path to solve your bottleneck without over-engineering.</p>
+          </article>
+
+          <article class="card reveal">
+            <div class="reason-num">02 / IMPACT</div>
+            <h3 class="reason-title">Business-Focused Solutions</h3>
+            <p class="reason-desc">Every website, script, and system is aligned with real operational goals: saving time, reducing errors, and improving clarity.</p>
+          </article>
+
+          <article class="card reveal">
+            <div class="reason-num">03 / QUALITY</div>
+            <h3 class="reason-title">Clean &amp; Maintainable Code</h3>
+            <p class="reason-desc">Structured, readable, and well-documented codebases so your digital assets remain easy to update and scale.</p>
+          </article>
+
+          <article class="card reveal">
+            <div class="reason-num">04 / EFFICIENCY</div>
+            <h3 class="reason-title">Automation-First Thinking</h3>
+            <p class="reason-desc">I spot repetitive manual tasks and turn them into dependable automated workflows that run smoothly in the background.</p>
+          </article>
+
+          <article class="card reveal">
+            <div class="reason-num">05 / COLLABORATION</div>
+            <h3 class="reason-title">Reliable Communication</h3>
+            <p class="reason-desc">Clear requirements, realistic timelines, and responsive updates from initial planning through final delivery.</p>
+          </article>
+
+          <article class="card reveal">
+            <div class="reason-num">06 / FIT</div>
+            <h3 class="reason-title">Tailored, Not Generic</h3>
+            <p class="reason-desc">Built specifically around your workflow, file formats, and branding instead of forcing your process into rigid templates.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="contact">
+      <div class="container contact-grid">
+        <div class="reveal">
+          <span class="section-eyebrow">Get In Touch</span>
+          <h2 class="section-title">Let&rsquo;s Build Something That Works Smarter</h2>
+          <p class="section-subtitle">
+            Have a website idea, repetitive workflow to automate, AI integration, or document conversion task? Reach out directly via email, WhatsApp, or the form.
+          </p>
+
+          <div class="contact-methods">
+            <a href="mailto:shahzaibkhalid1101@gmail.com" class="contact-item">
+              <div class="contact-item-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+              </div>
+              <div>
+                <div class="contact-item-label">Email</div>
+                <div class="contact-item-value">shahzaibkhalid1101@gmail.com</div>
+              </div>
+            </a>
+
+            <a href="https://wa.me/923079963043" target="_blank" rel="noopener noreferrer" class="contact-item">
+              <div class="contact-item-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg>
+              </div>
+              <div>
+                <div class="contact-item-label">WhatsApp</div>
+                <div class="contact-item-value">03079963043</div>
+              </div>
+            </a>
+
+            <a href="https://github.com/codev000X" target="_blank" rel="noopener noreferrer" class="contact-item">
+              <div class="contact-item-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg>
+              </div>
+              <div>
+                <div class="contact-item-label">GitHub</div>
+                <div class="contact-item-value">github.com/codev000X</div>
+              </div>
+            </a>
+
+            <a href="https://www.linkedin.com/in/shahzaib-khalid-8bb54b34b" target="_blank" rel="noopener noreferrer" class="contact-item">
+              <div class="contact-item-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect x="2" y="9" width="4" height="12"></rect><circle cx="4" cy="4" r="2"></circle></svg>
+              </div>
+              <div>
+                <div class="contact-item-label">LinkedIn</div>
+                <div class="contact-item-value">linkedin.com/in/shahzaib-khalid-8bb54b34b</div>
+              </div>
+            </a>
+          </div>
+        </div>
+
+        <div class="card contact-form-card reveal">
+          <form id="contact-form">
+            <div class="form-grid">
+              <div class="form-group">
+                <label class="form-label" for="name">Name</label>
+                <input class="form-control" type="text" id="name" name="name" placeholder="Your full name" required />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="email">Email</label>
+                <input class="form-control" type="email" id="email" name="email" placeholder="you@example.com" required />
+              </div>
+              <div class="form-group full">
+                <label class="form-label" for="service">Service Required</label>
+                <select class="form-control" id="service" name="service" required>
+                  <option value="">Select a service category...</option>
+                  <option value="Web Development">Web Development</option>
+                  <option value="Business Automation">Business Automation</option>
+                  <option value="AI & Smart Solutions">AI &amp; Smart Solutions</option>
+                  <option value="Document & File Conversion">Document &amp; File Conversion</option>
+                  <option value="Software & Technical Services">Software &amp; Technical Services</option>
+                  <option value="Digital Productivity Solutions">Digital Productivity Solutions</option>
+                  <option value="General Inquiry">General Inquiry</option>
+                </select>
+              </div>
+              <div class="form-group full">
+                <label class="form-label" for="message">Message</label>
+                <textarea class="form-control" id="message" name="message" placeholder="Briefly describe your project, goals, or timeline..." required></textarea>
+              </div>
+            </div>
+
+            <div class="form-actions">
+              <button type="submit" class="btn btn-primary">
+                <span>Send via Email App</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>
+              </button>
+              <button type="button" id="whatsapp-submit" class="btn btn-secondary">
+                <span>Send via WhatsApp</span>
+              </button>
+            </div>
+
+            <p class="form-note">
+              Submitting opens your email client or WhatsApp chat with your inquiry pre-filled.
+            </p>
+            <div id="form-status" class="form-status" role="status" aria-live="polite"></div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-top">
+        <div>
+          <a href="#home" class="brand">
+            <span class="brand-mark" aria-hidden="true">S</span>
+            <span>Shahzaib</span>
+          </a>
+          <p class="footer-role">Software Engineer &amp; Digital Solutions Specialist</p>
+        </div>
+
+        <nav class="footer-nav" aria-label="Footer Navigation">
+          <a href="#home">Home</a>
+          <a href="#about">About</a>
+          <a href="#services">Services</a>
+          <a href="#skills">Skills</a>
+          <a href="#projects">Projects</a>
+          <a href="#contact">Contact</a>
+        </nav>
+
+        <div class="footer-socials" aria-label="Social Links">
+          <a href="https://github.com/codev000X" target="_blank" rel="noopener noreferrer" class="social-btn" aria-label="GitHub">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg>
+          </a>
+          <a href="https://www.linkedin.com/in/shahzaib-khalid-8bb54b34b" target="_blank" rel="noopener noreferrer" class="social-btn" aria-label="LinkedIn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect x="2" y="9" width="4" height="12"></rect><circle cx="4" cy="4" r="2"></circle></svg>
+          </a>
+          <a href="https://wa.me/923079963043" target="_blank" rel="noopener noreferrer" class="social-btn" aria-label="WhatsApp">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg>
+          </a>
+          <a href="mailto:shahzaibkhalid1101@gmail.com" class="social-btn" aria-label="Email">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+          </a>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; <span id="current-year"></span> Shahzaib. All rights reserved.</p>
+        <p>Software Engineering &bull; Automation &bull; Digital Solutions</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const EMAIL_ADDRESS = "shahzaibkhalid1101@gmail.com";
+      const WHATSAPP_NUMBER = "923079963043";
+
+      const yearEl = document.getElementById("current-year");
+      if (yearEl) yearEl.textContent = new Date().getFullYear();
+
+      const navbar = document.getElementById("navbar");
+      const onScroll = () => {
+        if (window.scrollY > 18) navbar.classList.add("scrolled");
+        else navbar.classList.remove("scrolled");
+      };
+      window.addEventListener("scroll", onScroll, { passive: true });
+      onScroll();
+
+      const menuToggle = document.getElementById("menu-toggle");
+      const mobileMenu = document.getElementById("mobile-menu");
+      const setMenuState = (open) => {
+        mobileMenu.classList.toggle("open", open);
+        menuToggle.setAttribute("aria-expanded", String(open));
+      };
+      menuToggle.addEventListener("click", () => {
+        setMenuState(!mobileMenu.classList.contains("open"));
+      });
+      mobileMenu.querySelectorAll("a").forEach((link) => {
+        link.addEventListener("click", () => setMenuState(false));
+      });
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && mobileMenu.classList.contains("open")) setMenuState(false);
+      });
+
+      const sections = document.querySelectorAll("main section[id]");
+      const navLinks = document.querySelectorAll(".nav-links .nav-link");
+      if ("IntersectionObserver" in window) {
+        const navObserver = new IntersectionObserver((entries) => {
+          entries.forEach((entry) => {
+            if (!entry.isIntersecting) return;
+            const id = entry.target.getAttribute("id");
+            navLinks.forEach((link) => {
+              link.classList.toggle("active", link.getAttribute("href") === "#" + id);
+            });
+          });
+        }, { rootMargin: "-35% 0px -55% 0px" });
+        sections.forEach((sec) => navObserver.observe(sec));
+      }
+
+      const reveals = document.querySelectorAll(".reveal");
+      if ("IntersectionObserver" in window) {
+        const revealObserver = new IntersectionObserver((entries, obs) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("in-view");
+              obs.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.1 });
+        reveals.forEach((el) => revealObserver.observe(el));
+      } else {
+        reveals.forEach((el) => el.classList.add("in-view"));
+      }
+
+      const serviceSelect = document.getElementById("service");
+      document.querySelectorAll("[data-service]").forEach((trigger) => {
+        trigger.addEventListener("click", () => {
+          const val = trigger.getAttribute("data-service");
+          if (serviceSelect && val) serviceSelect.value = val;
+        });
+      });
+
+      const form = document.getElementById("contact-form");
+      const statusBox = document.getElementById("form-status");
+      const whatsappBtn = document.getElementById("whatsapp-submit");
+
+      const getFormPayload = () => ({
+        name: document.getElementById("name").value.trim(),
+        email: document.getElementById("email").value.trim(),
+        service: serviceSelect.value.trim(),
+        message: document.getElementById("message").value.trim()
+      });
+
+      const showStatus = (text) => {
+        statusBox.textContent = text;
+        statusBox.classList.add("visible");
+      };
+
+      form.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const { name, email, service, message } = getFormPayload();
+        const subject = encodeURIComponent(`[Portfolio Inquiry] ${service || "Digital Services"} — ${name}`);
+        const body = encodeURIComponent(
+          `Name: ${name}\nEmail: ${email}\nService Required: ${service}\n\nMessage:\n${message}`
+        );
+        window.location.href = `mailto:${EMAIL_ADDRESS}?subject=${subject}&body=${body}`;
+        showStatus(`Opening your email app addressed to ${EMAIL_ADDRESS}.`);
+      });
+
+      whatsappBtn.addEventListener("click", () => {
+        if (!form.reportValidity()) return;
+        const { name, email, service, message } = getFormPayload();
+        const text = encodeURIComponent(
+          `Hello Shahzaib, I would like to discuss a project.\n\nName: ${name}\nEmail: ${email}\nService: ${service}\nMessage: ${message}`
+        );
+        window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${text}`, "_blank", "noopener,noreferrer");
+        showStatus("Opening WhatsApp chat with your inquiry details pre-filled.");
+      });
+    })();
+  </script>
+</body>
+</html>
